@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-skills-experimental"
+version = "0.1.0"
+description = "An experimental graph-native substrate for agent skills: skills as nodes, typed relations as edges, context injection on traversal."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+# Pure standard library (sqlite3). No third-party runtime dependency.
+
+[project.optional-dependencies]
+skilltree = ["skilltree"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
