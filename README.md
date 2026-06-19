@@ -51,6 +51,14 @@ edge), so the graph version is a demonstrable superset — the same lifted tree
 runs in the same state machine as any richer graph. `skilltree` is optional; if
 it is not importable, the adapter is simply skipped.
 
+```python
+from skilltree.model import TreeNode          # links DOWN via children=[...]; no parent= kwarg
+from graph_skills import from_skilltree
+tree  = TreeNode(name="testing", description="run the suite",
+                 children=[TreeNode(name="unit-testing", description="test one unit")])
+store = from_skilltree(tree)                  # the tree, lifted into the hypergraph
+```
+
 ## Install & run
 
 ```bash

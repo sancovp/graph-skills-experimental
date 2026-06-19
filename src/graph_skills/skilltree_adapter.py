@@ -52,6 +52,15 @@ def from_skilltree(tree, store: GraphStore | None = None) -> GraphStore:
 
     Each dir-node -> a graph :class:`Node` (payload = its description, if any).
     Each parent->child breadcrumb -> a binary ``contains`` :class:`Edge`.
+
+    Note the input shape: skilltree's ``TreeNode`` links **down** via
+    ``children=[...]`` — there is **no** ``parent`` kwarg. Build it like::
+
+        from skilltree.model import TreeNode
+        tree = TreeNode(name="testing", description="run the suite",
+                        children=[TreeNode(name="unit-testing",
+                                           description="test one unit")])
+        store = from_skilltree(tree)
     """
     if store is None:
         store = GraphStore()
